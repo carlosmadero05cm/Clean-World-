@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clean World - Professional residential, commercial, and construction cleaning services.">
+  <title>Clean World | Professional Cleaning Services</title>
+  <style>
+    :root {
+      --blue: #0879b8;
+      --blue-dark: #075985;
+      --green: #19a974;
+      --green-dark: #12805a;
+      --white: #ffffff;
+      --light: #f2faf8;
+      --dark: #12313d;
+      --gray: #5d6d73;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e5eeee;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav a {
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white !important;
+      padding: 11px 18px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(25,169,116,.22), transparent 28%),
+        linear-gradient(135deg, #eaf8ff 0%, #f4fffb 100%);
+      padding: 90px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--green-dark);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      color: var(--blue-dark);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--gray);
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 9px;
+      font-weight: 800;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); opacity: .92; }
+
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-secondary { background: var(--green); color: white; }
+
+    .hero-card {
+      background: white;
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 18px 50px rgba(7,89,133,.12);
+      border-top: 7px solid var(--green);
+    }
+
+    .hero-card h2 {
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+      font-size: 1.8rem;
+    }
+
+    .hero-card p { color: var(--gray); margin-bottom: 20px; }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      margin: 13px 0;
+      font-weight: 700;
+    }
+
+    .check span {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    section { padding: 78px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: 2.35rem;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--gray); }
+
+    .services {
+      background: var(--white);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 30px 25px;
+      border-radius: 16px;
+      background: var(--light);
+      border: 1px solid #dcefea;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(7,89,133,.10);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: white;
+      font-size: 1.55rem;
+      margin-bottom: 17px;
+      box-shadow: 0 6px 18px rgba(7,89,133,.08);
+    }
+
+    .service-card h3 { color: var(--blue-dark); margin-bottom: 8px; }
+    .service-card p { color: var(--gray); }
+
+    .about {
+      background: linear-gradient(135deg, var(--blue-dark), #0b6d91);
+      color: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about h2 { font-size: 2.4rem; margin-bottom: 15px; }
+    .about p { color: #e2f5fa; margin-bottom: 18px; }
+
+    .about-box {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 30px;
+    }
+
+    .about-box strong { color: #8ff0c9; }
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-card {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 42px;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(7,89,133,.10);
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .contact-link {
+      padding: 14px 20px;
+      border-radius: 10px;
+      background: #eef9f6;
+      color: var(--blue-dark);
+      font-weight: 800;
+    }
+
+    footer {
+      background: #062f40;
+      color: #d9eef3;
+      text-align: center;
+      padding: 28px 0;
+    }
+
+    footer strong { color: white; }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      section { padding: 60px 0; }
+      .hero-card { order: -1; }
+    }
+
+    @media (max-width: 500px) {
+      .logo { font-size: 1.3rem; }
+      .logo-mark { width: 38px; height: 38px; }
+      .contact-card { padding: 28px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">
+        <span class="logo-mark">✓</span>
+        Clean World
+      </a>
+
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="tel:3239615377">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Professional Cleaning Services</span>
+          <h1>A Cleaner World Starts Here.</h1>
+          <p>
+            Clean World provides dependable cleaning services for homes,
+            businesses, and construction projects. We help keep your space
+            fresh, clean, and ready for what comes next.
+          </p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="tel:3239615377">Call 323-961-5377</a>
+            <a class="btn btn-secondary" href="#services">View Services</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Clean. Fresh. Professional.</h2>
+          <p>Quality cleaning solutions tailored to your space and needs.</p>
+          <div class="check"><span>✓</span> Residential Cleaning</div>
+          <div class="check"><span>✓</span> Commercial Cleaning</div>
+          <div class="check"><span>✓</span> Construction Cleaning</div>
+          <div class="check"><span>✓</span> Professional Service</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Services</h2>
+          <p>Clean World is ready to help with cleaning needs of all sizes.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="icon">🏠</div>
+            <h3>Residential Cleaning</h3>
+            <p>Keep your home looking fresh, comfortable, and beautifully clean.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🏢</div>
+            <h3>Commercial Cleaning</h3>
+            <p>Professional cleaning for offices, businesses, and commercial spaces.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🧹</div>
+            <h3>Construction Cleaning</h3>
+            <p>Post-construction cleanup to help your newly completed space shine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">Why Clean World</span>
+          <h2>We make clean spaces feel better.</h2>
+          <p>
+            Whether you need help at home, at your business, or after a
+            construction project, Clean World is focused on delivering a
+            clean and welcoming environment.
+          </p>
+          <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+        </div>
+
+        <div class="about-box">
+          <p><strong>Residential:</strong> A cleaner, more comfortable home.</p>
+          <p><strong>Commercial:</strong> A professional environment for your team and customers.</p>
+          <p><strong>Construction:</strong> Cleanup that gets your finished project ready to use.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="section-head">
+            <h2>Ready for a Cleaner World?</h2>
+            <p>Contact Clean World today to discuss your cleaning needs.</p>
+          </div>
+
+          <div class="contact-links">
+            <a class="contact-link" href="tel:3239615377">📞 323-961-5377</a>
+            <a class="contact-link" href="mailto:Valdezcleanworld@gmail.com">✉️ Valdezcleanworld@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Clean World</strong> — Residential, Commercial & Construction Cleaning</p>
+      <p>© 2026 Clean World. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
